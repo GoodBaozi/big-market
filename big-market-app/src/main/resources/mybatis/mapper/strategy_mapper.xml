@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.LuSenbao.infrastructure.persistent.dao.IStrategyDao">
+    <!--    左侧数据库值，右侧代码里面的值-->
+    <resultMap id="dataMap" type="cn.LuSenbao.infrastructure.persistent.po.Strategy">
+        <id column="id" property="id"/>
+        <result column="strategy_id" property="strategyId"/>
+        <result column="strategy_desc" property="strategyDesc"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="queryStrategyList" resultMap="dataMap">
+        Select id,strategy_id,strategy_desc
+        from `big-market`.strategy
+        limit 10
+    </select>
+
+</mapper>

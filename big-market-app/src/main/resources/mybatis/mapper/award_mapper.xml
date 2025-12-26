@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.LuSenbao.infrastructure.persistent.dao.IAwardDao">
+    <!--    左侧数据库值，右侧代码里面的值-->
+    <resultMap id="dataMap" type="cn.LuSenbao.infrastructure.persistent.po.Award">
+        <id column="id" property="id"/>
+        <result column="award_id" property="awardId"/>
+        <result column="award_key" property="awardKey"/>
+        <result column="award_config" property="awardConfig"/>
+        <result column="award_desc" property="awardDesc"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="queryAwardList" resultMap="dataMap">
+        Select *
+        from `big-market`.award
+        limit 10
+    </select>
+
+</mapper>
