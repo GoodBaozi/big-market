@@ -1,5 +1,6 @@
 package cn.LuSenbao.infrastructure.persistent.dao;
 
+import cn.LuSenbao.domain.strategy.model.entity.StrategyAwardEntity;
 import cn.LuSenbao.infrastructure.persistent.po.StrategyAward;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -12,4 +13,7 @@ import java.util.List;
 public interface IStrategyAwardDao {
 
     List<StrategyAward> queryStrategyAwardList();
+
+    //根据
+    List<StrategyAward> queryStrategyAwardListByStrategyId(Long strategyId);
 }
