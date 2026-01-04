@@ -5,7 +5,12 @@ package cn.LuSenbao.domain.strategy.service.armory;
  */
 public interface IStrategyArmory {
 
-    void assembleLotteryStrategy(Long strategyId);
+    /**
+     * 装配抽奖策略配置
+     * @param strategyId
+     */
+    boolean assembleLotteryStrategy(Long strategyId);
 
-    Integer getRandomAwardId(Long strategyId);
+
+
 }
