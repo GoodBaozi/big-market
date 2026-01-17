@@ -41,6 +41,7 @@ public class StrategyEntity {
     //获取rule_weight
     public String getRuleWeight(){
         String[] ruleModels = this.ruleModels();
+        if (ruleModels == null) return null;
         for (String ruleModel : ruleModels) {
             if ("rule_weight".equals(ruleModel)) {return ruleModel;}
         }
