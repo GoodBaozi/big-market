@@ -1,6 +1,6 @@
 package cn.LuSenbao.domain.strategy.service.annotation;
 
-import cn.LuSenbao.domain.strategy.service.rule.factor.DefaultLogicFactory;
+import cn.LuSenbao.domain.strategy.service.rule.filter.factory.DefaultLogicFactory;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

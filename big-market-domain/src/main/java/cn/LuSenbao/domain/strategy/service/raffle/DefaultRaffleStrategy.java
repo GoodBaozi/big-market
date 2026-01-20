@@ -1,14 +1,15 @@
 package cn.LuSenbao.domain.strategy.service.raffle;
 
-import cn.LuSenbao.domain.strategy.model.entity.RaffleAwardEntity;
 import cn.LuSenbao.domain.strategy.model.entity.RaffleFactorEntity;
 import cn.LuSenbao.domain.strategy.model.entity.RuleActionEntity;
 import cn.LuSenbao.domain.strategy.model.entity.RuleMatterEntity;
 import cn.LuSenbao.domain.strategy.model.valobj.RuleLogicCheckTypeVO;
 import cn.LuSenbao.domain.strategy.repository.IStrategyRepository;
+import cn.LuSenbao.domain.strategy.service.AbstractRaffleStrategy;
 import cn.LuSenbao.domain.strategy.service.armory.IStrategyDispatch;
-import cn.LuSenbao.domain.strategy.service.rule.ILogicFilter;
-import cn.LuSenbao.domain.strategy.service.rule.factor.DefaultLogicFactory;
+import cn.LuSenbao.domain.strategy.service.rule.chain.factory.DefaultChainFactory;
+import cn.LuSenbao.domain.strategy.service.rule.filter.ILogicFilter;
+import cn.LuSenbao.domain.strategy.service.rule.filter.factory.DefaultLogicFactory;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
@@ -18,8 +19,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-
-import static java.util.stream.DoubleStream.builder;
 
 /**
  * @author LuSenbao
@@ -33,11 +32,9 @@ public class DefaultRaffleStrategy extends AbstractRaffleStrategy {
     @Resource
     private DefaultLogicFactory logicFactory;
 
-    public DefaultRaffleStrategy(IStrategyRepository strategyRepository, IStrategyDispatch strategyDispatch) {
-        super(strategyRepository, strategyDispatch);
+    public DefaultRaffleStrategy(IStrategyRepository repository, IStrategyDispatch strategyDispatch, DefaultChainFactory defaultChainFactory) {
+        super(repository, strategyDispatch, defaultChainFactory);
     }
-
-
 
     @Override
     protected RuleActionEntity<RuleActionEntity.RaffleBeforeEntity> doCheckRaffleBeforeLogic(RaffleFactorEntity raffleFactorEntity, String... logics) {

@@ -1,8 +1,8 @@
-package cn.LuSenbao.domain.strategy.service.rule.factor;
+package cn.LuSenbao.domain.strategy.service.rule.filter.factory;
 
 import cn.LuSenbao.domain.strategy.model.entity.RuleActionEntity;
 import cn.LuSenbao.domain.strategy.service.annotation.LogicStrategy;
-import cn.LuSenbao.domain.strategy.service.rule.ILogicFilter;
+import cn.LuSenbao.domain.strategy.service.rule.filter.ILogicFilter;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.springframework.core.annotation.AnnotationUtils;

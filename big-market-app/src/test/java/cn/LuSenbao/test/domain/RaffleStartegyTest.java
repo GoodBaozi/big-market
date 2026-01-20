@@ -5,8 +5,8 @@ import cn.LuSenbao.domain.strategy.model.entity.RaffleFactorEntity;
 import cn.LuSenbao.domain.strategy.service.IRaffleStrategy;
 import cn.LuSenbao.domain.strategy.service.armory.IStrategyArmory;
 import cn.LuSenbao.domain.strategy.service.armory.IStrategyDispatch;
-import cn.LuSenbao.domain.strategy.service.rule.impl.RuleLockLogicFilter;
-import cn.LuSenbao.domain.strategy.service.rule.impl.RuleWeightLogicFilter;
+import cn.LuSenbao.domain.strategy.service.rule.chain.impl.RuleWeightLogicChain;
+import cn.LuSenbao.domain.strategy.service.rule.filter.impl.RuleLockLogicFilter;
 import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Before;
@@ -38,7 +38,7 @@ public class RaffleStartegyTest {
     private IStrategyDispatch strategyDispatch;
 
     @Resource
-    private RuleWeightLogicFilter ruleWeightLogicFilter;
+    private RuleWeightLogicChain ruleWeightLogicChain;
 
     @Resource
     private RuleLockLogicFilter ruleLockLogicFilter;
@@ -50,7 +50,7 @@ public class RaffleStartegyTest {
         log.info("测试结果：{}", strategyArmory.assembleLotteryStrategy(100002L));
         log.info("测试结果：{}", strategyArmory.assembleLotteryStrategy(100003L));
 
-        ReflectionTestUtils.setField(ruleWeightLogicFilter, "userScore", 40500L);
+        ReflectionTestUtils.setField(ruleWeightLogicChain, "userScore", 40500L);
         ReflectionTestUtils.setField(ruleLockLogicFilter, "userRaffleCount", 10L);
     }
 
@@ -58,7 +58,7 @@ public class RaffleStartegyTest {
     public void test_performRaffle() {
         RaffleFactorEntity raffleFactorEntity = RaffleFactorEntity.builder()
                 .userId("xiaofuge")
-                .strategyId(100002L)
+                .strategyId(100001L)
                 .build();
 
         RaffleAwardEntity raffleAwardEntity = raffleStrategy.performRaffle(raffleFactorEntity);
@@ -71,7 +71,7 @@ public class RaffleStartegyTest {
     public void test_performRaffle_blacklist() {
         RaffleFactorEntity raffleFactorEntity = RaffleFactorEntity.builder()
                 .userId("user003")  // 黑名单用户 user001,user002,user003
-                .strategyId(100002L)
+                .strategyId(100001L)
                 .build();
 
         RaffleAwardEntity raffleAwardEntity = raffleStrategy.performRaffle(raffleFactorEntity);

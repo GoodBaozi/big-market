@@ -1,4 +1,4 @@
-package cn.LuSenbao.domain.strategy.service.rule;
+package cn.LuSenbao.domain.strategy.service.rule.filter;
 
 import cn.LuSenbao.domain.strategy.model.entity.RuleActionEntity;
 import cn.LuSenbao.domain.strategy.model.entity.RuleMatterEntity;

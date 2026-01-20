@@ -1,6 +1,6 @@
 package cn.LuSenbao.domain.strategy.model.valobj;
 
-import cn.LuSenbao.domain.strategy.service.rule.factor.DefaultLogicFactory;
+import cn.LuSenbao.domain.strategy.service.rule.filter.factory.DefaultLogicFactory;
 import cn.LuSenbao.types.common.Constants;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
