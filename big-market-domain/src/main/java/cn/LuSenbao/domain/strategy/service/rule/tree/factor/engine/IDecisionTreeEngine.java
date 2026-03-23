@@ -1,6 +1,6 @@
 package cn.LuSenbao.domain.strategy.service.rule.tree.factor.engine;
 
-import cn.LuSenbao.domain.strategy.service.rule.tree.factor.DefaultTreeFactor;
+import cn.LuSenbao.domain.strategy.service.rule.tree.factor.DefaultTreeFactory;
 
 /**
  * @author LuSenbao
@@ -9,7 +9,7 @@ import cn.LuSenbao.domain.strategy.service.rule.tree.factor.DefaultTreeFactor;
  */
 public interface IDecisionTreeEngine {
 
-    DefaultTreeFactor.StrategyAwardData process(String userId, Long strategyId, Integer awardId);
+    DefaultTreeFactory.StrategyAwardVO process(String userId, Long strategyId, Integer awardId);
 
 
 }

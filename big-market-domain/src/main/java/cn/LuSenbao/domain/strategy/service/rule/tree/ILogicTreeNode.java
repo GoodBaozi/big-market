@@ -1,6 +1,6 @@
 package cn.LuSenbao.domain.strategy.service.rule.tree;
 
-import cn.LuSenbao.domain.strategy.service.rule.tree.factor.DefaultTreeFactor;
+import cn.LuSenbao.domain.strategy.service.rule.tree.factor.DefaultTreeFactory;
 
 /**
  * @author LuSenbao
@@ -9,6 +9,6 @@ import cn.LuSenbao.domain.strategy.service.rule.tree.factor.DefaultTreeFactor;
  */
 public interface ILogicTreeNode {
 
-    DefaultTreeFactor.TreeActionEntity logic(String userId, Long strategyId, Integer awardId);
+    DefaultTreeFactory.TreeActionEntity logic(String userId, Long strategyId, Integer awardId);
 
 }

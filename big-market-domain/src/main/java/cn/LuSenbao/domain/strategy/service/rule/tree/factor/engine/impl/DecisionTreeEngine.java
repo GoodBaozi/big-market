@@ -5,7 +5,7 @@ import cn.LuSenbao.domain.strategy.model.valobj.RuleTreeNodeLineVO;
 import cn.LuSenbao.domain.strategy.model.valobj.RuleTreeNodeVO;
 import cn.LuSenbao.domain.strategy.model.valobj.RuleTreeVO;
 import cn.LuSenbao.domain.strategy.service.rule.tree.ILogicTreeNode;
-import cn.LuSenbao.domain.strategy.service.rule.tree.factor.DefaultTreeFactor;
+import cn.LuSenbao.domain.strategy.service.rule.tree.factor.DefaultTreeFactory;
 import cn.LuSenbao.domain.strategy.service.rule.tree.factor.engine.IDecisionTreeEngine;
 import lombok.extern.slf4j.Slf4j;
 
@@ -30,9 +30,9 @@ public class DecisionTreeEngine implements IDecisionTreeEngine {
     }
 
     @Override
-    public DefaultTreeFactor.StrategyAwardData process(String userId, Long strategyId, Integer awardId) {
+    public DefaultTreeFactory.StrategyAwardVO process(String userId, Long strategyId, Integer awardId) {
         /** 决策代码，过滤树节点 */
-        DefaultTreeFactor.StrategyAwardData strategyAwardData = null;
+        DefaultTreeFactory.StrategyAwardVO strategyAwardData = null;
         //获取基础信息
         String nextNode = ruleTreeVO.getTreeRootRuleNode();
         Map<String, RuleTreeNodeVO> treeNodeMap = ruleTreeVO.getTreeNodeMap();
@@ -44,9 +44,9 @@ public class DecisionTreeEngine implements IDecisionTreeEngine {
             ILogicTreeNode logicTreeNode = logicTreeNodeGroup.get(ruleTreeNode.getRuleKey());
 
             // 决策节点计算
-            DefaultTreeFactor.TreeActionEntity logicEntity = logicTreeNode.logic(userId, strategyId, awardId);
+            DefaultTreeFactory.TreeActionEntity logicEntity = logicTreeNode.logic(userId, strategyId, awardId);
             RuleLogicCheckTypeVO ruleLogicCheckTypeVO = logicEntity.getRuleLogicCheckTypeVO();
-            strategyAwardData = logicEntity.getStrategyAwardData();
+            strategyAwardData = logicEntity.getStrategyAwardVO();
             log.info("决策树引擎【{}】treeId:{} node:{} code:{}", ruleTreeVO.getTreeName(), ruleTreeVO.getTreeId(), nextNode, ruleLogicCheckTypeVO.getCode());
 
             // 获取下个节点

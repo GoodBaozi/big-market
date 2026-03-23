@@ -9,7 +9,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.checkerframework.checker.units.qual.N;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
@@ -20,11 +19,11 @@ import java.util.Map;
  * @date 2026/3/18 15:46
  */
 @Service
-public class DefaultTreeFactor {
+public class DefaultTreeFactory {
 
     private final Map<String, ILogicTreeNode> logicTreeNodeGroup;
 
-    public DefaultTreeFactor(Map<String, ILogicTreeNode> logicTreeNodeGroup) {
+    public DefaultTreeFactory(Map<String, ILogicTreeNode> logicTreeNodeGroup) {
         this.logicTreeNodeGroup = logicTreeNodeGroup;
     }
 
@@ -39,14 +38,14 @@ public class DefaultTreeFactor {
     @NoArgsConstructor
     public static class TreeActionEntity{
         private RuleLogicCheckTypeVO ruleLogicCheckTypeVO;
-        private StrategyAwardData strategyAwardData;
+        private StrategyAwardVO strategyAwardVO;
     }
 
     @Data
     @Builder
     @AllArgsConstructor
     @NoArgsConstructor
-    public static class StrategyAwardData{
+    public static class StrategyAwardVO{
         /** 抽奖奖品ID - 内部流转使用*/
         private Integer awardId;
 

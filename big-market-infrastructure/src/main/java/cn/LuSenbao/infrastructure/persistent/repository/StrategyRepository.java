@@ -3,16 +3,13 @@ package cn.LuSenbao.infrastructure.persistent.repository;
 import cn.LuSenbao.domain.strategy.model.entity.StrategyAwardEntity;
 import cn.LuSenbao.domain.strategy.model.entity.StrategyEntity;
 import cn.LuSenbao.domain.strategy.model.entity.StrategyRuleEntity;
-import cn.LuSenbao.domain.strategy.model.valobj.StrategyAwardRuleModelVO;
+import cn.LuSenbao.domain.strategy.model.valobj.*;
 import cn.LuSenbao.domain.strategy.repository.IStrategyRepository;
-import cn.LuSenbao.infrastructure.persistent.dao.IStrategyAwardDao;
-import cn.LuSenbao.infrastructure.persistent.dao.IStrategyDao;
-import cn.LuSenbao.infrastructure.persistent.dao.IStrategyRuleDao;
-import cn.LuSenbao.infrastructure.persistent.po.Strategy;
-import cn.LuSenbao.infrastructure.persistent.po.StrategyAward;
-import cn.LuSenbao.infrastructure.persistent.po.StrategyRule;
+import cn.LuSenbao.infrastructure.persistent.dao.*;
+import cn.LuSenbao.infrastructure.persistent.po.*;
 import cn.LuSenbao.infrastructure.persistent.redis.IRedisService;
 import cn.LuSenbao.types.common.Constants;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 
 import javax.annotation.Resource;
@@ -27,6 +24,7 @@ import java.util.Map;
  * @description: 策略仓储实现
  * @date 2025/12/27 16:52
  */
+@Slf4j
 @Repository
 public class StrategyRepository implements IStrategyRepository {
 
@@ -38,6 +36,15 @@ public class StrategyRepository implements IStrategyRepository {
 
     @Resource
     private IStrategyAwardDao strategyAwardDao;
+
+    @Resource
+    private IRuleTreeNodeLineDao ruleTreeNodeLineDao;
+
+    @Resource
+    private IRuleTreeDao ruleTreeDao;
+
+    @Resource
+    private IRuleTreeNodeDao ruleTreeNodeDao;
 
     @Resource
     private IRedisService redisService;
@@ -152,6 +159,64 @@ public class StrategyRepository implements IStrategyRepository {
         strategyAward.setAwardId(awardId);
         String ruleModels = strategyAwardDao.queryStrategyAwardRuleModels(strategyAward);
         return StrategyAwardRuleModelVO.builder().ruleModels(ruleModels).build();
+    }
+
+    @Override
+    public RuleTreeVO queryRuleTreeVOByTreeId(String treeId) {
+        // 优先从缓存获取
+        String cacheKey = Constants.RedisKey.RULE_TREE_VO_KEY + treeId;
+        RuleTreeVO ruleTreeVOCache = redisService.getValue(cacheKey);
+        if (null != ruleTreeVOCache) return ruleTreeVOCache;
+
+        //根节点
+        RuleTree ruleTree = ruleTreeDao.queryRuleTreeByTreeId(treeId);
+        //Node节点
+        List<RuleTreeNode> ruleTreeNodes = ruleTreeNodeDao.queryRuleTreeNodeListByTreeId(treeId);
+        //节点连线
+        List<RuleTreeNodeLine> ruleTreeNodeLines = ruleTreeNodeLineDao.queryRuleTreeNodeLineListByTreeId(treeId);
+
+        //1. tree node line 转换Map结构
+        Map<String,List<RuleTreeNodeLineVO>> ruleTreeNodeLineVOMap = new HashMap<>();
+        for (RuleTreeNodeLine ruleTreeNodeLine : ruleTreeNodeLines) {
+            RuleTreeNodeLineVO ruleTreeNodeLineVO = RuleTreeNodeLineVO.builder()
+                    .treeId(ruleTreeNodeLine.getTreeId())
+                    .ruleNodeFrom(ruleTreeNodeLine.getRuleNodeFrom())
+                    .ruleNodeTo(ruleTreeNodeLine.getRuleNodeTo())
+                    .ruleLimitType(RuleLimitTypeVO.valueOf(ruleTreeNodeLine.getRuleLimitType()))
+                    .ruleLimitValue(RuleLogicCheckTypeVO.valueOf(ruleTreeNodeLine.getRuleLimitValue()))
+                    .build();
+
+            List<RuleTreeNodeLineVO> ruleTreeNodeLineVOList = ruleTreeNodeLineVOMap.computeIfAbsent(ruleTreeNodeLine.getRuleNodeFrom(), k -> new ArrayList<>());
+            ruleTreeNodeLineVOList.add(ruleTreeNodeLineVO);
+            log.info("打印 ruleTreeNodeLineVOList:{}",ruleTreeNodeLineVOList);
+
+        }
+
+        // 2. tree node 转换为Map结构
+        Map<String, RuleTreeNodeVO> treeNodeMap = new HashMap<>();
+        for (RuleTreeNode ruleTreeNode : ruleTreeNodes) {
+            RuleTreeNodeVO ruleTreeNodeVO = RuleTreeNodeVO.builder()
+                    .treeId(ruleTreeNode.getTreeId())
+                    .ruleKey(ruleTreeNode.getRuleKey())
+                    .ruleDesc(ruleTreeNode.getRuleDesc())
+                    .ruleValue(ruleTreeNode.getRuleValue())
+                    .treeNodeLineVOList(ruleTreeNodeLineVOMap.get(ruleTreeNode.getRuleKey()))
+                    .build();
+            treeNodeMap.put(ruleTreeNode.getRuleKey(), ruleTreeNodeVO);
+        }
+
+        // 3. 构建 Rule Tree
+        RuleTreeVO ruleTreeVODB = RuleTreeVO.builder()
+                .treeId(ruleTree.getTreeId())
+                .treeName(ruleTree.getTreeName())
+                .treeDesc(ruleTree.getTreeDesc())
+                .treeRootRuleNode(ruleTree.getTreeRootRuleKey())
+                .treeNodeMap(treeNodeMap)
+                .build();
+
+        redisService.setValue(cacheKey, ruleTreeVODB);
+
+        return ruleTreeVODB;
     }
 
 }
