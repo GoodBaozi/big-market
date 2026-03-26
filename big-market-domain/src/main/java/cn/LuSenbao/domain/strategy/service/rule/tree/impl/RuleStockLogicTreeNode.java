@@ -34,6 +34,7 @@ public class RuleStockLogicTreeNode implements ILogicTreeNode {
         Boolean status = strategyDispatch.subtractionAwardStock(strategyId, awardId);
         //status ture 扣减成功
         if (status) {
+            log.info("规则过滤-库存扣减-成功 userId:{} strategyId:{} awardId:{}", userId, strategyId, awardId);
             //写入延迟队列，延迟消费更新数据库记录。【在trigger的job：UpdateAwardStockJob下消费队列，更新数据库记录】
             strategyRepository.awardStockConsumeSendQueue(StrategyAwardStockKeyVO.builder()
                     .strategyId(strategyId)
@@ -47,9 +48,10 @@ public class RuleStockLogicTreeNode implements ILogicTreeNode {
                             .build())
                     .build();
         }
-
+        // 如果库存不足，则直接返回放行
+        log.warn("规则过滤-库存扣减-告警，库存不足。userId:{} strategyId:{} awardId:{}", userId, strategyId, awardId);
         return DefaultTreeFactory.TreeActionEntity.builder()
-                .ruleLogicCheckTypeVO(RuleLogicCheckTypeVO.TAKE_OVER)
+                .ruleLogicCheckTypeVO(RuleLogicCheckTypeVO.ALLOW)
                 .build();
     }
 }

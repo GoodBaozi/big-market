@@ -1,10 +1,14 @@
 package cn.LuSenbao.domain.strategy.service.raffle;
 
+import cn.LuSenbao.domain.strategy.model.entity.StrategyAwardEntity;
 import cn.LuSenbao.domain.strategy.model.valobj.RuleTreeVO;
 import cn.LuSenbao.domain.strategy.model.valobj.StrategyAwardRuleModelVO;
 import cn.LuSenbao.domain.strategy.model.valobj.StrategyAwardStockKeyVO;
 import cn.LuSenbao.domain.strategy.repository.IStrategyRepository;
 import cn.LuSenbao.domain.strategy.service.AbstractRaffleStrategy;
+import cn.LuSenbao.domain.strategy.service.IRaffleAward;
+import cn.LuSenbao.domain.strategy.service.IRaffleStock;
+import cn.LuSenbao.domain.strategy.service.IRaffleStrategy;
 import cn.LuSenbao.domain.strategy.service.armory.IStrategyDispatch;
 import cn.LuSenbao.domain.strategy.service.rule.chain.ILogicChain;
 import cn.LuSenbao.domain.strategy.service.rule.chain.factory.DefaultChainFactory;
@@ -13,6 +17,8 @@ import cn.LuSenbao.domain.strategy.service.rule.tree.factor.engine.IDecisionTree
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 /**
  * @author LuSenbao
  * @description:
@@ -20,7 +26,7 @@ import org.springframework.stereotype.Service;
  */
 @Slf4j
 @Service
-public class DefaultRaffleStrategy extends AbstractRaffleStrategy {
+public class DefaultRaffleStrategy extends AbstractRaffleStrategy implements IRaffleAward, IRaffleStock {
 
 
     public DefaultRaffleStrategy(IStrategyRepository repository, IStrategyDispatch strategyDispatch, DefaultChainFactory defaultChainFactory, DefaultTreeFactory defaultTreeFactory) {
@@ -57,6 +63,11 @@ public class DefaultRaffleStrategy extends AbstractRaffleStrategy {
     @Override
     public void updateStrategyAwardStock(Long strategyId, Integer awardId) {
         repository.updateStrategyAwardStock(strategyId,awardId);
+    }
+
+    @Override
+    public List<StrategyAwardEntity> queryRaffleStrategyAwardList(Long strategyId) {
+        return repository.queryStrategyAwardList(strategyId);
     }
 
 
