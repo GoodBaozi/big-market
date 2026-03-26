@@ -2,6 +2,7 @@ package cn.LuSenbao.domain.strategy.service.raffle;
 
 import cn.LuSenbao.domain.strategy.model.valobj.RuleTreeVO;
 import cn.LuSenbao.domain.strategy.model.valobj.StrategyAwardRuleModelVO;
+import cn.LuSenbao.domain.strategy.model.valobj.StrategyAwardStockKeyVO;
 import cn.LuSenbao.domain.strategy.repository.IStrategyRepository;
 import cn.LuSenbao.domain.strategy.service.AbstractRaffleStrategy;
 import cn.LuSenbao.domain.strategy.service.armory.IStrategyDispatch;
@@ -20,6 +21,7 @@ import org.springframework.stereotype.Service;
 @Slf4j
 @Service
 public class DefaultRaffleStrategy extends AbstractRaffleStrategy {
+
 
     public DefaultRaffleStrategy(IStrategyRepository repository, IStrategyDispatch strategyDispatch, DefaultChainFactory defaultChainFactory, DefaultTreeFactory defaultTreeFactory) {
         super(repository, strategyDispatch, defaultChainFactory, defaultTreeFactory);
@@ -46,6 +48,17 @@ public class DefaultRaffleStrategy extends AbstractRaffleStrategy {
         IDecisionTreeEngine treeEngine = defaultTreeFactory.openlogicTree(ruleTreeVO);
         return treeEngine.process(userId, strategyId, awardId);
     }
+
+    @Override
+    public StrategyAwardStockKeyVO takeQueueValue() throws InterruptedException {
+        return repository.takeQueueValue();
+    }
+
+    @Override
+    public void updateStrategyAwardStock(Long strategyId, Integer awardId) {
+        repository.updateStrategyAwardStock(strategyId,awardId);
+    }
+
 
 //    public DefaultRaffleStrategy(IStrategyRepository repository, IStrategyDispatch strategyDispatch, DefaultChainFactory defaultChainFactory) {
 //        super(repository, strategyDispatch, defaultChainFactory);
