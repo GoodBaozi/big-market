@@ -14,7 +14,7 @@
 
     <select id="queryAwardList" resultMap="dataMap">
         Select *
-        from `big-market`.award
+        from `big_market`.award
         limit 10
     </select>
 
